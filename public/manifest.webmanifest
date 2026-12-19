@@ -1,0 +1,14 @@
+{
+  "name": "Prove It",
+  "short_name": "Prove It",
+  "description": "Pick a challenge, train all month, prove it on the day.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef1f3",
+  "theme_color": "#a93a26",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

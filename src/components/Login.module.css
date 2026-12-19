@@ -1,0 +1,8 @@
+.page { max-width: 440px; margin: 0 auto; padding: 48px 16px; }
+.brand { margin: 0 0 8px; font: 900 1.1rem var(--display); font-stretch: 120%; color: var(--track); }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 24px; border: 2px solid var(--track); border-radius: var(--radius); overflow: hidden; }
+.tabs button { min-height: 46px; background: none; border: 0; color: var(--track); cursor: pointer; font-weight: 750; }
+.tabs .on { background: var(--track); color: #fff; }
+.form { display: grid; gap: 16px; }
+.note { color: var(--green); }
+.link { margin-top: 16px; padding: 10px 0; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }

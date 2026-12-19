@@ -1,0 +1,7 @@
+.video { display: block; width: 100%; max-height: 70vh; aspect-ratio: 4 / 3; background: #14181b; border-radius: var(--radius); object-fit: contain; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.controls > * { flex: 1 1 auto; }
+.file { position: relative; }
+.file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.file:focus-within { outline: 2px solid var(--track); outline-offset: 2px; }
+.left { margin: 8px 0 0; font-weight: 700; color: var(--track); font-variant-numeric: tabular-nums; }
