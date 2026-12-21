@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
 import { InstallButton } from "./InstallButton";
+import { PasswordInput } from "./PasswordInput";
 import styles from "./Login.module.css";
 
 type Mode = "login" | "register" | "forgot";
@@ -10,11 +11,13 @@ export function Login() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ text: string; bad?: boolean } | null>(null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (mode === "register" && password !== confirm) return setMessage({ text: "The two passwords don't match.", bad: true });
     setBusy(true);
     setMessage(null);
     const redirectTo = window.location.origin + import.meta.env.BASE_URL;
@@ -62,19 +65,14 @@ export function Login() {
           <input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
         </label>
         {mode !== "forgot" && (
-          <label>
-            <span className="label">Password</span>
-            <input
-              className="input"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              minLength={8}
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
-            />
-          </label>
+          <PasswordInput
+            label="Password"
+            value={password}
+            onChange={setPassword}
+            autoComplete={mode === "login" ? "current-password" : "new-password"}
+          />
         )}
+        {mode === "register" && <PasswordInput label="Confirm password" value={confirm} onChange={setConfirm} autoComplete="new-password" />}
         <button className="btn btn-wide" disabled={busy}>
           {busy ? "…" : mode === "login" ? "Log in" : mode === "register" ? "Create account" : "Send reset link"}
         </button>
