@@ -38,14 +38,14 @@ export function Leaderboard({ event, results, names, userId, onChange }: Props) 
       <h2 className="heading">Leaderboard</h2>
 
       {toConfirm.map((r) => (
-        <div key={r.id} className={styles.confirm}>
+        <div key={r.id} className={`frame ${styles.confirm}`}>
           <p>Did you see <b>{names[r.user_id]}</b> do <b>{formatScore(r.score, event.score_type)}</b>?</p>
           <button className="btn" onClick={() => void confirm(r)}>Yes, I saw it</button>
         </div>
       ))}
 
       {ranked.length === 0 && <p className={styles.empty}>No proven results yet.</p>}
-      <ol className={styles.lanes}>
+      <ol className={`frame ${styles.lanes}`}>
         {ranked.map((r) => (
           <li key={r.id} className={r.user_id === userId ? styles.me : undefined}>
             <span className={styles.place}>{r.place}</span>

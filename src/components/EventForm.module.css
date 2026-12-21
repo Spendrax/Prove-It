@@ -1,6 +1,6 @@
 .types { margin: 0; padding: 0; border: 0; display: grid; gap: 6px; }
 .type { display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 8px 14px; background: var(--card); border-radius: var(--radius); cursor: pointer; }
-.type:has(input:checked) { outline: 2px solid var(--track); }
-.type input { width: 20px; height: 20px; accent-color: var(--track); }
+.type:has(input:checked) { outline: 2px solid var(--ink); }
+.type input { width: 20px; height: 20px; accent-color: var(--accent); }
 .type span { color: var(--muted); font-size: .9rem; }
 .type strong { display: block; color: var(--ink); font-size: 1rem; }

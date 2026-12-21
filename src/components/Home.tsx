@@ -50,7 +50,7 @@ export function Home({ onOpen }: { onOpen: (id: number) => void }) {
       <ul className={styles.list}>
         {events?.map((event) => (
           <li key={event.id}>
-            <button className={styles.event} onClick={() => onOpen(event.id)}>
+            <button className={`frame ${styles.event}`} onClick={() => onOpen(event.id)}>
               <strong>{event.name}</strong>
               <span>{SCORE_TYPES[event.score_type].label}</span>
               <Status event={event} now={now} />

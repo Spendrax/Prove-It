@@ -1,6 +1,6 @@
 .bar { display: flex; justify-content: space-between; margin: 0 -16px 8px; }
-.count { margin: 0; font-size: 1.1rem; color: var(--track); }
-.count b { font: 800 2rem/1.1 var(--display); font-stretch: 115%; }
+.count { margin: 0; font-size: 1.1rem; color: var(--accent); }
+.count b { font: 800 2rem/1.1 var(--display); }
 .details { margin: 8px 0; color: var(--muted); }
 .rules { white-space: pre-wrap; overflow-wrap: anywhere; }
 .people { margin: 16px 0 8px; font-weight: 600; overflow-wrap: anywhere; }
