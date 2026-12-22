@@ -4,15 +4,20 @@ import { clipsDeletedAt, removeVideo, uploadVideo } from "../lib/clips";
 import { supabase } from "../lib/supabase";
 import { formatDate } from "../lib/time";
 import { toast } from "../lib/toast";
-import type { ChallengeEvent, Clip } from "../lib/types";
+import { dayKey } from "../lib/days";
+import type { ChallengeEvent, Clip, Comment, Reaction } from "../lib/types";
 import { ClipPicker } from "./ClipPicker";
 import { ClipVideo } from "./ClipVideo";
+import { Comments } from "./Comments";
+import { Reactions } from "./Reactions";
 import { SaveAllClips } from "./SaveAllClips";
 import styles from "./TrainingFeed.module.css";
 
 type Props = {
   event: ChallengeEvent;
   clips: Clip[];
+  reactions: Reaction[];
+  comments: Comment[];
   names: Record<string, string>;
   userId: string;
   over: boolean;
@@ -20,7 +25,7 @@ type Props = {
 };
 
 // Training videos, just for sharing: they never touch the leaderboard.
-export function TrainingFeed({ event, clips, names, userId, over, onChange }: Props) {
+export function TrainingFeed({ event, clips, reactions, comments, names, userId, over, onChange }: Props) {
   const remove = async (clip: Clip) => {
     if (!window.confirm("Delete this clip for everyone?")) return;
     try {
@@ -55,6 +60,8 @@ export function TrainingFeed({ event, clips, names, userId, over, onChange }: Pr
             </div>
             <ClipVideo path={clip.path} />
             {clip.caption && <p className={styles.caption}>{clip.caption}</p>}
+            <Reactions eventId={event.id} clipId={clip.id} reactions={reactions} userId={userId} onChange={onChange} />
+            <Comments eventId={event.id} clipId={clip.id} comments={comments} names={names} userId={userId} onChange={onChange} />
           </li>
         ))}
       </ul>
@@ -79,6 +86,8 @@ function PostClip({ event, userId, onPosted }: { event: ChallengeEvent; userId: 
         throw error;
       }
       setFile(null);
+      // Posting a clip counts as training today. Outside the training days this is refused, which is fine.
+      await supabase.from("training_logs").insert({ event_id: event.id, day: dayKey(new Date()) });
       setCaption("");
       onPosted();
     } catch (err) {

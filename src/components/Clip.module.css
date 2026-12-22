@@ -5,3 +5,5 @@
 .file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .left { margin: 8px 0 0; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stage { position: relative; }
+.count { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 900 7rem/1 var(--display); text-shadow: 0 2px 16px rgba(0,0,0,.5); }

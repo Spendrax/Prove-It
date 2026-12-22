@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import type { ChallengeEvent } from "../lib/types";
 
-export const EVENT_COLUMNS = "id, created_by, name, rules, score_type, starts_at, ends_at, invite_code";
+export const EVENT_COLUMNS = "id, created_by, name, rules, score_type, starts_at, ends_at, invite_code, created_at";
 
 // Every event I'm in, the latest first.
 export function useEvents() {

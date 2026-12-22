@@ -1,0 +1,15 @@
+.overlay { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 24px 16px calc(24px + env(safe-area-inset-bottom)); background: var(--bg); }
+.top { margin: 0; text-align: center; font: 900 2rem/1.1 var(--display); }
+.podium { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; gap: 8px; max-width: 420px; width: 100%; margin: 0 auto; }
+.col { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; text-align: center; animation: rise .6s ease-out both; }
+.who { display: grid; overflow-wrap: anywhere; }
+.who span { color: var(--muted); font-size: .9rem; }
+.block { display: grid; place-items: center; border-radius: var(--radius) var(--radius) 0 0; background: var(--ink); color: #fff; font: 900 2.4rem/1 var(--display); }
+.p1 .block { height: 160px; background: var(--accent); }
+.p2 .block { height: 110px; }
+.p3 .block { height: 76px; }
+.p3 { animation-delay: .4s; }
+.p2 { animation-delay: 1.6s; }
+.p1 { animation-delay: 2.8s; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+@media (prefers-reduced-motion: reduce) { .col { animation: none; } }

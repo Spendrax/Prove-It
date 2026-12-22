@@ -9,6 +9,7 @@ import { phase, timeLeft } from "../lib/time";
 import { toast } from "../lib/toast";
 import type { ChallengeEvent } from "../lib/types";
 import { EventForm } from "./EventForm";
+import { Season } from "./Season";
 import styles from "./Home.module.css";
 
 export function Home({ onOpen }: { onOpen: (id: number) => void }) {
@@ -58,6 +59,8 @@ export function Home({ onOpen }: { onOpen: (id: number) => void }) {
           </li>
         ))}
       </ul>
+
+      {events && <Season events={events} />}
 
       <form
         className={styles.join}

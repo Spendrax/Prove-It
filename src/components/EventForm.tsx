@@ -6,7 +6,12 @@ import { toLocalInput } from "../lib/time";
 import type { ChallengeEvent, ScoreType } from "../lib/types";
 import styles from "./EventForm.module.css";
 
-type Props = { event?: ChallengeEvent; onCancel: () => void; onSaved: (id: number) => void };
+type Props = {
+  event?: ChallengeEvent;
+  preset?: { name: string; score_type: ScoreType }; // a new event starting from the wheel's pick
+  onCancel: () => void;
+  onSaved: (id: number) => void;
+};
 
 const HOUR = 3600 * 1000;
 const DURATIONS = [
@@ -26,10 +31,10 @@ function defaultStart() {
 }
 
 // Creates an event, or edits one that hasn't started.
-export function EventForm({ event, onCancel, onSaved }: Props) {
-  const [name, setName] = useState(event?.name ?? "");
+export function EventForm({ event, preset, onCancel, onSaved }: Props) {
+  const [name, setName] = useState(event?.name ?? preset?.name ?? "");
   const [rules, setRules] = useState(event?.rules ?? "");
-  const [scoreType, setScoreType] = useState<ScoreType>(event?.score_type ?? "reps");
+  const [scoreType, setScoreType] = useState<ScoreType>(event?.score_type ?? preset?.score_type ?? "reps");
   const [start, setStart] = useState(() => toLocalInput(event ? new Date(event.starts_at) : defaultStart()));
   const [hours, setHours] = useState(event ? (Date.parse(event.ends_at) - Date.parse(event.starts_at)) / HOUR : 24);
   const [busy, setBusy] = useState(false);

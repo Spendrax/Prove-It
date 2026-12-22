@@ -1,0 +1,9 @@
+.day { margin: 0 0 10px; font: 900 2.2rem/1 var(--display); }
+.day b { color: var(--accent); }
+.squares { display: flex; flex-wrap: wrap; gap: 4px; }
+.square { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); background: var(--card); }
+.done { background: var(--accent); border-color: var(--accent); }
+.today { outline: 2px solid var(--ink); outline-offset: 1px; }
+.board { list-style: none; margin: 16px 0 0; padding: 0; }
+.board li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); }
+.flame { color: var(--accent); }

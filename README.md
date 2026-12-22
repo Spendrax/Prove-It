@@ -14,6 +14,7 @@ Free stack: **GitHub Pages** (the app) + **Supabase** free plan (accounts, datab
 | `src/lib/` | Scoring and ranking (with tests), video upload/download, invite links, dates |
 | `src/config.ts` | Supabase project URL + publishable key (public, safe to commit) |
 | `supabase/schema.sql` | Tables, who can see or do what, and the video storage rules |
+| `supabase/fun.sql` | Added after: reactions, trash talk, training log, picks, hidden results, ideas and the wheel. Run it after `schema.sql` |
 
 ```bash
 npm install

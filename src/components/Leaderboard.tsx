@@ -12,11 +12,13 @@ type Props = {
   results: Result[];
   names: Record<string, string>;
   userId: string;
+  revealed: boolean;
+  attempts: { done: number; total: number };
   onChange: () => void;
 };
 
-// Drawn as running-track lanes: the place is the number painted on the lane.
-export function Leaderboard({ event, results, names, userId, onChange }: Props) {
+// Hidden until everyone is in (or time is up), so nobody sees the scores to beat before their own try.
+export function Leaderboard({ event, results, names, userId, revealed, attempts, onChange }: Props) {
   const [watching, setWatching] = useState<number | null>(null);
   const toConfirm = results.filter((r) => r.witness_id === userId && !r.confirmed_at);
   const waiting = results.filter((r) => !counts(r));
@@ -44,8 +46,14 @@ export function Leaderboard({ event, results, names, userId, onChange }: Props) 
         </div>
       ))}
 
-      {ranked.length === 0 && <p className={styles.empty}>No proven results yet.</p>}
-      <ol className={`frame ${styles.lanes}`}>
+      {!revealed && (
+        <div className={`frame ${styles.hidden}`}>
+          <b>{attempts.done} of {attempts.total} attempts in</b>
+          <p>Results unlock when everyone's done, or 15 minutes after the end.</p>
+        </div>
+      )}
+      {revealed && ranked.length === 0 && <p className={styles.empty}>No proven results yet.</p>}
+      {revealed && ranked.length > 0 && <ol className={`frame ${styles.lanes}`}>
         {ranked.map((r) => (
           <li key={r.id} className={r.user_id === userId ? styles.me : undefined}>
             <span className={styles.place}>{r.place}</span>
@@ -67,7 +75,7 @@ export function Leaderboard({ event, results, names, userId, onChange }: Props) 
             {watching === r.id && r.video_path && <div className={styles.video}><ClipVideo path={r.video_path} /></div>}
           </li>
         ))}
-      </ol>
+      </ol>}
 
       {waiting.map((r) => (
         <p key={r.id} className={styles.empty}>

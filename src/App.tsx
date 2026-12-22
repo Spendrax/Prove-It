@@ -27,6 +27,6 @@ function SignedIn({ userId }: { userId: string }) {
   return openEvent === null ? (
     <Home onOpen={setOpenEvent} />
   ) : (
-    <EventPage id={openEvent} userId={userId} onBack={() => setOpenEvent(null)} />
+    <EventPage key={openEvent} id={openEvent} userId={userId} onBack={() => setOpenEvent(null)} onOpen={setOpenEvent} />
   );
 }

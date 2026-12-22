@@ -11,3 +11,6 @@
 .score { padding: 0 4px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .play { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; }
 .video { grid-column: 1 / -1; padding: 8px 0 4px; }
+.hidden { padding: 22px 24px; margin-bottom: 12px; border-radius: var(--radius); }
+.hidden b { font: 800 1.3rem/1.2 var(--display); }
+.hidden p { margin: 4px 0 0; color: var(--muted); }

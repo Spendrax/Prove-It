@@ -1,0 +1,8 @@
+.table { list-style: none; margin: 0; padding: 14px 18px; border-radius: var(--radius); }
+.table li { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; min-height: 54px; }
+.table li + li { border-top: 1px solid #e4dfd6; }
+.place { font: 900 1.6rem/1 var(--display); color: var(--accent); }
+.who { display: grid; }
+.who b { overflow-wrap: anywhere; }
+.who small { color: var(--muted); }
+.points { font-weight: 700; }

@@ -1,0 +1,6 @@
+.box { margin-top: 10px; }
+.list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
+.list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.list b { margin-right: 4px; }
+.del { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; }
+.form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }

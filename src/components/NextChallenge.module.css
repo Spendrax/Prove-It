@@ -1,0 +1,10 @@
+.picked { display: grid; gap: 4px; margin-bottom: 12px; padding: 22px 24px; border-radius: var(--radius); }
+.picked small { color: var(--muted); font-weight: 650; text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; }
+.picked b { font: 900 1.8rem/1.1 var(--display); overflow-wrap: anywhere; }
+.picked span { color: var(--muted); margin-bottom: 10px; }
+.list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
+.list li { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 4px 14px; background: var(--card); border: 2px solid transparent; border-radius: var(--radius); overflow-wrap: anywhere; }
+.list small { color: var(--muted); margin-left: 6px; }
+.list .lit { border-color: var(--accent); background: var(--accent-soft); }
+.del { width: 40px; height: 40px; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; }
+.add { display: grid; gap: 8px; margin-top: 16px; }
